@@ -9,7 +9,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 
-import com.petpuja.entities.Users;
+import com.petpuja.entity.Users;
 import com.petpuja.repository.UserRepository;
 
 @Component

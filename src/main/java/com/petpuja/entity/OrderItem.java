@@ -1,6 +1,12 @@
-package com.petpuja.entities;
+package com.petpuja.entity;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,6 +30,7 @@ public class OrderItem {
 	private Integer order_item_id;
 	@ManyToOne
 	@JoinColumn(name="order_id",nullable=false)
+	@JsonIgnore
 	private Orders order;
 	@ManyToOne
 	@JoinColumn(name="menu_item_id",nullable=false)
@@ -32,4 +39,10 @@ public class OrderItem {
 	private int qty;
 	
 	private BigDecimal price;
+	
+	@CreationTimestamp
+	private LocalDateTime createdAt;
+
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 }

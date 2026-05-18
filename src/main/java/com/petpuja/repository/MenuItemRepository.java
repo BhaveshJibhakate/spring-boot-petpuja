@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.petpuja.entities.MenuItem;
+import com.petpuja.entity.MenuItem;
 @Repository
 public interface MenuItemRepository extends JpaRepository<MenuItem, Integer>{
 

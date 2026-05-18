@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.petpuja.entities.Orders;
+import com.petpuja.entity.Orders;
 @Repository
 public interface OrderRepository extends JpaRepository<Orders, Integer> {
 	

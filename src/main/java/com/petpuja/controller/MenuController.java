@@ -6,44 +6,37 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.petpuja.entities.MenuItem;
-import com.petpuja.entities.Users;
-import com.petpuja.repository.MenuItemRepository;
-import com.petpuja.repository.UserRepository;
+import com.petpuja.entity.MenuItem;
+import com.petpuja.service.MenuService;
 
 @RestController
 @CrossOrigin(origins = "*")
 public class MenuController {
-	@Autowired
-	private MenuItemRepository menuItemRepository;
+
     @Autowired
-	private UserRepository userRepository;
-	@GetMapping("/user/{rest_id}/menu")
-	public List<MenuItem> getMenuByRestaurant(@PathVariable("rest_id") Integer restId) {
+    private MenuService menuService;
 
-		return menuItemRepository.findByRestaurantRestId(restId);
-	}
+    @GetMapping("/user/{rest_id}/menu")
+    public List<MenuItem> getMenuByRestaurant(
+            @PathVariable("rest_id") Integer restId) {
 
-	@GetMapping("/owner/menu-items")
-	public ResponseEntity<List<MenuItem>> getOwnerMenuItems(Authentication auth) {
-		Users owner = userRepository.findByEmail(auth.getName()).orElseThrow(() -> new RuntimeException("Owner not found"));
+        return menuService.getMenuByRestaurant(restId);
+    }
 
-		List<MenuItem> items = menuItemRepository.findMenuItemsByOwnerId(owner.getId());
+    @GetMapping("/owner/menu-items")
+    public ResponseEntity<List<MenuItem>> getOwnerMenuItems(
+            Authentication auth) {
 
-		return ResponseEntity.ok(items);
-	}
-	@PutMapping("/owner/toggle-status/{item_id}")
-	public String toggleMenuStatus(@PathVariable("item_id") Integer item_id,@RequestBody Map<String,Boolean> requestbody) {
-		MenuItem item=menuItemRepository.findById(item_id).orElseThrow(()->new RuntimeException("Menu not found"));
-		item.setAvailable(requestbody.get("available"));
-		menuItemRepository.save(item);
-		return "Changed Status Successfully";
-	}
+        return menuService.getOwnerMenuItems(auth.getName());
+    }
+
+    @PutMapping("/owner/toggle-status/{item_id}")
+    public String toggleMenuStatus(
+            @PathVariable("item_id") Integer itemId,
+            @RequestBody Map<String, Boolean> requestBody) {
+
+        return menuService.toggleMenuStatus(itemId, requestBody);
+    }
 }

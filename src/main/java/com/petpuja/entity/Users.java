@@ -1,4 +1,4 @@
-package com.petpuja.entities;
+package com.petpuja.entity;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -6,10 +6,13 @@ import java.util.List;
 import java.util.Objects;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -34,7 +37,7 @@ public class Users {
 	private String email;
 	private String password;
 	private String phone;
-
+    
 	private String role;
 	@OneToMany(mappedBy = "owner")
 	@JsonIgnore
@@ -42,6 +45,9 @@ public class Users {
 
 	@CreationTimestamp
 	private LocalDateTime createdAt;
+
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 
 	@Override
 	public int hashCode() {

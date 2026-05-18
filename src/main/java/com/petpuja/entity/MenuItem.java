@@ -1,6 +1,10 @@
-package com.petpuja.entities;
+package com.petpuja.entity;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,5 +35,11 @@ public class MenuItem {
 	private String description;
 	private BigDecimal price;
 	private boolean available;
+	
+	@CreationTimestamp
+	private LocalDateTime createdAt;
+
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 	
 }
